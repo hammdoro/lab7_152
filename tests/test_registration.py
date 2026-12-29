@@ -45,3 +45,21 @@ def test_edges(current, course, gpa, ok):
 def test_course_0():
     with pytest.raises(ValueError):
         can_register(10, 0, 3.0, False)
+
+
+from unittest.mock import Mock
+from registration import RegistrationService
+
+
+class FakeRepo:
+    def __init__(self):
+        self.saved = []
+
+    def save(self, student):
+        self.saved.append(student)
+
+
+def test_saves():
+    repo = FakeRepo()
+    RegistrationService(repo, Mock()).register("s1")
+    assert repo.saved == ["s1"]        

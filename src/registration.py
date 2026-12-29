@@ -14,3 +14,12 @@ def can_register(current, course, gpa, advisor_ok):
     if gpa < 2.00:
         return total <= MAX_LOW_GPA
     return total <= MAX_NORMAL or (advisor_ok and total <= MAX_APPROVED)
+
+
+class RegistrationService:
+    def __init__(self, repo, notifier):
+        self.repo = repo
+        self.notifier = notifier
+
+    def register(self, student):
+        pass
