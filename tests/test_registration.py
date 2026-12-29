@@ -10,3 +10,6 @@ def test_total_23():
 
 def test_advisor_23():
     assert can_register(19, 4, 3.0, True) is True
+
+def test_total_26():
+    assert can_register(22, 4, 3.0, True) is False
