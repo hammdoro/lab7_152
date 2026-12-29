@@ -23,3 +23,4 @@ class RegistrationService:
 
     def register(self, student):
         self.repo.save(student)
+        self.notifier.send_confirmation(student)
