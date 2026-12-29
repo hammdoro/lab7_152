@@ -1,3 +1,8 @@
+MAX_NORMAL = 22
+MAX_APPROVED = 25
+MAX_LOW_GPA = 15
+
+
 def can_register(current, course, gpa, advisor_ok):
     if current < 0:
         raise ValueError
@@ -7,5 +12,5 @@ def can_register(current, course, gpa, advisor_ok):
         raise ValueError
     total = current + course
     if gpa < 2.00:
-        return total <= 15
-    return total <= 22 or (advisor_ok and total <= 25)
+        return total <= MAX_LOW_GPA
+    return total <= MAX_NORMAL or (advisor_ok and total <= MAX_APPROVED)
