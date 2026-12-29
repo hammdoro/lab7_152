@@ -1,4 +1,6 @@
 def can_register(current, course, gpa, advisor_ok):
+    if current < 0:
+        raise ValueError
     if not 0 <= gpa <= 4:
         raise ValueError
     if not 1 <= course <= 4:
