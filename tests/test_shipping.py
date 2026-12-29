@@ -17,3 +17,8 @@ def test_0kg():
 def test_31kg():
     with pytest.raises(ValueError):
         shipping_fee(31)
+
+def test_edges():
+    assert shipping_fee(2) == 50
+    assert shipping_fee(10) == 100
+    assert shipping_fee(30) == 200
