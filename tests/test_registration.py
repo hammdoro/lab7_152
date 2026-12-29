@@ -20,3 +20,7 @@ def test_low_gpa():
 def test_course_5():
     with pytest.raises(ValueError):
         can_register(10, 5, 3.0, False)
+
+def test_gpa_over():
+    with pytest.raises(ValueError):
+        can_register(10, 3, 4.01, False)
