@@ -28,3 +28,20 @@ def test_gpa_over():
 def test_negative_current():
     with pytest.raises(ValueError):
         can_register(-1, 3, 3.0, False)
+
+@pytest.mark.parametrize("current, course, gpa, ok", [
+    (21, 4, 3.0, True),
+    (11, 4, 1.99, False),
+    (12, 4, 2.0, False),
+    (10, 3, 0.0, False),
+    (10, 3, 4.0, False),
+    (10, 1, 3.0, False),
+    (0, 4, 3.0, False),
+])
+def test_edges(current, course, gpa, ok):
+    assert can_register(current, course, gpa, ok) is True
+
+
+def test_course_0():
+    with pytest.raises(ValueError):
+        can_register(10, 0, 3.0, False)
