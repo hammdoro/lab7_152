@@ -1,3 +1,4 @@
+import pytest
 from shipping import shipping_fee
 
 def test_1kg():
@@ -8,3 +9,7 @@ def test_5kg():
 
 def test_20kg():
     assert shipping_fee(20) == 200
+
+def test_0kg():
+    with pytest.raises(ValueError):
+        shipping_fee(0)
