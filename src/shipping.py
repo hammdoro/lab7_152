@@ -1,5 +1,5 @@
 def shipping_fee(weight):
-    if weight <= 0:
+    if weight <= 0 or weight > 30:
         raise ValueError
     if weight <= 2:
         return 50
