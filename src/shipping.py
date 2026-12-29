@@ -1,2 +1,2 @@
 def shipping_fee(weight):
-    pass
+    return 50
