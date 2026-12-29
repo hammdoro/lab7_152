@@ -63,3 +63,8 @@ def test_saves():
     repo = FakeRepo()
     RegistrationService(repo, Mock()).register("s1")
     assert repo.saved == ["s1"]        
+
+def test_notifies_once():
+    notifier = Mock()
+    RegistrationService(FakeRepo(), notifier).register("s1")
+    notifier.send_confirmation.assert_called_once_with("s1")
