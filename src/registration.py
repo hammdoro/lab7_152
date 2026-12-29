@@ -22,4 +22,4 @@ class RegistrationService:
         self.notifier = notifier
 
     def register(self, student):
-        pass
+        self.repo.save(student)
