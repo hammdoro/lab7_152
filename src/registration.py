@@ -1,4 +1,6 @@
 def can_register(current, course, gpa, advisor_ok):
+    if not 1 <= course <= 4:
+        raise ValueError
     total = current + course
     if gpa < 2.00:
         return total <= 15
