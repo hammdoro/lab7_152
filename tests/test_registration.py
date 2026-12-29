@@ -68,3 +68,10 @@ def test_notifies_once():
     notifier = Mock()
     RegistrationService(FakeRepo(), notifier).register("s1")
     notifier.send_confirmation.assert_called_once_with("s1")
+
+def test_no_email_when_save_fails():
+    repo, notifier = Mock(), Mock()
+    repo.save.side_effect = RuntimeError("db down")
+    with pytest.raises(RuntimeError):
+        RegistrationService(repo, notifier).register("s1")
+    notifier.send_confirmation.assert_not_called()
