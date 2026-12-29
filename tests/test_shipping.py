@@ -13,3 +13,7 @@ def test_20kg():
 def test_0kg():
     with pytest.raises(ValueError):
         shipping_fee(0)
+
+def test_31kg():
+    with pytest.raises(ValueError):
+        shipping_fee(31)
