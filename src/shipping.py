@@ -1,2 +1,4 @@
 def shipping_fee(weight):
-    return 50
+    if weight <= 2:
+        return 50
+    return 100
