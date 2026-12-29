@@ -5,3 +5,6 @@ def test_1kg():
 
 def test_5kg():
     assert shipping_fee(5) == 100
+
+def test_20kg():
+    assert shipping_fee(20) == 200
