@@ -2,3 +2,6 @@ from shipping import shipping_fee
 
 def test_1kg():
     assert shipping_fee(1) == 50
+
+def test_5kg():
+    assert shipping_fee(5) == 100
